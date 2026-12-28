@@ -21,7 +21,7 @@ self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (u.origin !== location.origin || e.request.method !== 'GET' || !u.pathname.startsWith(BASE)) return;
   const rel = decodeURIComponent(u.pathname.slice(BASE.length));
-  if (OFFEN.has(rel) || rel.startsWith('enc/')) return;
+  if (OFFEN.has(rel) || rel.startsWith('enc/') || rel.startsWith('ankleide-app/')) return;
   e.respondWith(liefern(e.request, u, rel));
 });
 async function liefern(req, u, rel) {

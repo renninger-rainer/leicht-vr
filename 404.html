@@ -3,5 +3,6 @@
 <script>
 /* Unterseiten gibt es auf GitHub nur verschlüsselt: zur Anmeldung, danach geht es zur gewünschten Seite weiter */
 (function () { var base = '/' + (location.pathname.split('/')[1] || '') + '/'; if (location.hostname === 'localhost' && !/^\/leicht-vr\//.test(location.pathname)) base = '/';
+  if (location.pathname.startsWith(base + 'ankleide-app/')) base += 'ankleide-app/';   // App zum Verschicken: eigene Anmeldung
   location.replace(base + '?weiter=' + encodeURIComponent(location.pathname + location.search) + location.hash); })();
 </script></head><body></body></html>
